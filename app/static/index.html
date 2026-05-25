@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Roleplay Session</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main class="layout">
+      <header>
+        <p class="eyebrow">D&amp;D Roleplay AI</p>
+        <h1>Begin the session</h1>
+        <p class="subhead">Your actions go in. Narration and required rolls come back.</p>
+      </header>
+
+      <section id="start-panel" class="panel">
+        <form id="start-form">
+          <label for="initial-state">Initial world and session state</label>
+          <textarea id="initial-state" required rows="12" placeholder="Paste starting location, character rules/state, established canon, and opening situation."></textarea>
+          <button type="submit">Start session</button>
+        </form>
+      </section>
+
+      <section id="play-panel" class="hidden">
+        <div id="story" class="story" aria-live="polite"></div>
+        <form id="action-form" class="panel hidden">
+          <label for="action">What do you do?</label>
+          <textarea id="action" required rows="3" placeholder="Describe your action."></textarea>
+          <button type="submit">Act</button>
+        </form>
+        <form id="roll-form" class="panel hidden">
+          <label id="roll-label" for="roll-result">Roll requested</label>
+          <input id="roll-result" required autocomplete="off" placeholder="Enter your roll result">
+          <button type="submit">Submit result</button>
+        </form>
+        <p id="status" class="status" aria-live="polite"></p>
+        <details id="debug-panel" class="debug">
+          <summary>Debug state</summary>
+          <button id="refresh-debug" class="secondary" type="button">Refresh debug</button>
+          <pre id="debug-output"></pre>
+        </details>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
